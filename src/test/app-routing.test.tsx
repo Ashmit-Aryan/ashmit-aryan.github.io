@@ -1,8 +1,9 @@
 import { QueryClient } from "@tanstack/react-query";
 import { createMemoryHistory, createRouter, RouterProvider } from "@tanstack/react-router";
 import { cleanup, render, waitFor } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { dispatches } from "@/content/dispatches";
 import { routeTree } from "@/routeTree.gen";
 
 function renderAt(path: string) {
@@ -15,8 +16,22 @@ function renderAt(path: string) {
   return render(<RouterProvider router={router} />);
 }
 
+// React holds the first paint until stylesheets load, which jsdom never does.
+// The root route renders <html>, so content lands in document.body.
+async function expectPainted() {
+  await waitFor(() => {
+    document.querySelectorAll("link").forEach((link) => link.dispatchEvent(new Event("load")));
+    expect(document.body.textContent).not.toBe("");
+  });
+}
+
+beforeEach(() => {
+  vi.stubGlobal("fetch", async () => Response.json({ items: [] }));
+});
+
 afterEach(() => {
   cleanup();
+  vi.unstubAllGlobals();
   vi.restoreAllMocks();
 });
 
@@ -24,16 +39,23 @@ afterEach(() => {
 // routes are rewritten as the app is built and this must keep passing.
 describe("App routing", () => {
   it("renders the index route", async () => {
-    const { container } = renderAt("/");
+    renderAt("/");
 
-    await waitFor(() => expect(container.firstChild).not.toBeNull());
+    await expectPainted();
+  });
+
+  it.each(dispatches.map((post) => post.slug))("renders the post %s", async (slug) => {
+    renderAt(`/blog/${slug}`);
+
+    await expectPainted();
+    expect(document.querySelector(".blog-mdx")).not.toBeNull();
   });
 
   it("renders the not-found route", async () => {
     vi.spyOn(console, "warn").mockImplementation(() => undefined);
 
-    const { container } = renderAt("/this-route-does-not-exist");
+    renderAt("/this-route-does-not-exist");
 
-    await waitFor(() => expect(container.firstChild).not.toBeNull());
+    await expectPainted();
   });
 });

@@ -1,8 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ExternalLink, UserRound } from "lucide-react";
-import { useEffect, useState } from "react";
+import { Fragment, useState } from "react";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { getGithubLog, getStack, getWork } from "@/lib/portfolio.functions";
+import { useTheme } from "@/hooks/use-theme";
+import { build } from "@/lib/portfolio-data";
 
 const workQuery = queryOptions({ queryKey: ["work"], queryFn: () => getWork() });
 const stackQuery = queryOptions({ queryKey: ["stack"], queryFn: () => getStack() });
@@ -15,21 +17,22 @@ const githubQuery = queryOptions({
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Ashmit Aryan — Systems & Backend Engineer" },
+      { title: "Ashmit Aryan — Backend Developer" },
       {
         name: "description",
         content:
-          "Portfolio of Ashmit Aryan, a backend and systems developer specializing in distributed systems, storage, and network architecture.",
+          "Portfolio of Ashmit Aryan, a backend developer working with Python, Java and Node.js, and founder of JHMUN.",
       },
-      { property: "og:title", content: "Ashmit Aryan — Systems & Backend Engineer" },
+      { property: "og:title", content: "Ashmit Aryan — Backend Developer" },
       {
         property: "og:description",
         content:
-          "Distributed systems, high-throughput network architecture, and fault-tolerant storage engineering.",
+          "Backend and DevOps projects by Ashmit Aryan, founder of Jharkhand Model United Nations (JHMUN).",
       },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:url", content: "https://ashmitaryan.is-a.dev/" },
     ],
+    links: [{ rel: "canonical", href: "https://ashmitaryan.is-a.dev/" }],
   }),
   loader: ({ context }) =>
     Promise.all([
@@ -48,39 +51,86 @@ export const Route = createFileRoute("/")({
 
 const history = [
   {
-    date: "2024 — PRESENT",
-    ref: "JHMUN-DIR-01",
-    status: "[STATUS: OPERATIONAL]",
-    role: "Technical Lead & Organizer",
-    org: "JHMUN (International Collegiate Conference)",
+    date: "JUN 2024 — PRESENT",
+    ref: "JHMUN",
+    status: "[LEADERSHIP]",
+    role: "Founder & Tech Lead",
+    org: "Jharkhand Model United Nations (JHMUN)",
     points: [
-      "Directed complete technical infrastructure, public-facing portal, and on-premise network routing for international conference operations.",
-      "Architected the delegate accreditation and voting verification engine handling 800+ participants with zero downtime and strict data isolation.",
-      "Managed multi-tier volunteer logistics, IT incident response protocols, and production deployment cycles under rigid event timelines.",
+      "Founded JHMUN to bring Model United Nations culture to small towns and cities as well as the big ones.",
+      "Ran 5 editions with about 1,350 participants, online and in Ranchi, Bundu and Bokaro.",
+      "Lead teams across operations, academics, marketing and outreach, and look after the conference website.",
     ],
   },
   {
-    date: "2023 — 2026",
-    ref: "DEV-COMMUNITY-LEAD",
-    status: "[STATUS: CONCLUDED]",
-    role: "Organizer & Backend Mentor",
-    org: "TechStars Student Developer Community",
+    date: "NOV 2026 — DEC 2026",
+    ref: "EWB-AWS",
+    status: "[INTERNSHIP]",
+    role: "AWS Cloud Computing Intern",
+    org: "EWB Edutech Private Limited",
     points: [
-      "Mentored 120+ collegiate engineers on systems programming fundamentals, concurrency primitives in Go, and Linux CLI instrumentation.",
-      "Organized 6 technical hackathons, authored algorithmic judging criteria, and ran automated code-evaluation sandbox pipelines.",
+      "Designed a VPC peering architecture for private communication between two VPCs.",
+      "Configured EC2, Elastic IPs, public and private subnets, CIDR blocks, route tables and an Internet Gateway.",
+      "Set security group rules for controlled access and secure SSH, then tested and debugged connectivity with SSH and ping (ICMP).",
     ],
   },
   {
-    date: "2021 — 2025",
-    ref: "ACAD-DEGREE-ENG",
-    status: "[CONFERRAL: 2025]",
+    date: "OCT 2026",
+    ref: "KODBUD-JS",
+    status: "[INTERNSHIP]",
+    role: "JavaScript Development Intern",
+    org: "Kodbud",
+    points: ["Built an image slider, a live date and time display, and a calculator."],
+  },
+  {
+    date: "2025 — 2026",
+    ref: "TECHSTARS",
+    status: "[LEADERSHIP]",
+    role: "Secretary",
+    org: "TechStars Technical Society, KCC ITM",
+    points: [
+      "Organized Hack India KCC 2025, with 300+ participants and 50+ project submissions.",
+      "Mentored 100+ students in data structures and algorithms, web development and open source.",
+    ],
+  },
+  {
+    date: "EXPECTED 2028",
+    ref: "KCC-BTECH",
+    status: "[EDUCATION]",
     role: "B.Tech in Computer Science and Engineering",
-    org: "University Degree Program",
+    org: "KCC Institute of Technology and Management",
     points: [
-      "Core coursework: Distributed Systems, Operating Systems Architecture, Computer Networks (RFC Implementation), Database Engine Design.",
-      "Independent thesis focus: Leader election edge-cases and consensus log compaction in resource-constrained node clusters.",
+      "Focus areas: operating systems, computer networks, databases, and data structures and algorithms.",
     ],
   },
+  {
+    date: "2022 — 2025",
+    ref: "IIMUN",
+    status: "[LEADERSHIP]",
+    role: "Chair / Moderator",
+    org: "I.I.M.U.N. (India's International Movement to Unite Nations)",
+    points: [
+      "Chaired a committee of 50 delegates at the IIMUN Championship 2023.",
+      "Trained 100+ new delegates in MUN procedure and diplomacy.",
+    ],
+  },
+  {
+    date: "APR 2020 — MAR 2024",
+    ref: "FREELANCE",
+    status: "[FREELANCE]",
+    role: "Freelancer",
+    org: "Remote",
+    points: ["Delivered custom solutions for clients, with repeat business and referrals."],
+  },
+];
+
+const editions = [
+  ["2024", "JHMUN 1.0 // Online // ~200 participants"],
+  ["2025", "JHMUN 2.0 // Ranchi // 500+ participants"],
+  ["2025", "JHMUN 2.0 // Bundu // 150+ participants"],
+  ["2026", "JHMUN 3.0 // Bokaro // 300+ participants"],
+  ["2026", "JHMUN 3.0 // Bundu // ~200 participants"],
+  ["2027", "JHMUN 3.0 // Ranchi // Planned for April–May"],
 ];
 
 function KeyRow({ label, children }: { label: string; children: React.ReactNode }) {
@@ -119,27 +169,10 @@ function SectionTitle({
 
 function Portfolio() {
   const [expanded, setExpanded] = useState<number | null>(0);
-  const [isDark, setIsDark] = useState(false);
-  const { data: work } = useSuspenseQuery(workQuery);
-  const { data: stackRes } = useSuspenseQuery(stackQuery);
+  const { isDark, toggleTheme } = useTheme();
+  const { data: projects } = useSuspenseQuery(workQuery);
+  const { data: stack } = useSuspenseQuery(stackQuery);
   const { data: gh } = useSuspenseQuery(githubQuery);
-  const projects = work.data;
-  const stack = stackRes.data;
-
-  useEffect(() => {
-    const savedTheme = window.localStorage.getItem("portfolio-theme");
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const shouldUseDark = savedTheme ? savedTheme === "dark" : prefersDark;
-    setIsDark(shouldUseDark);
-    document.documentElement.classList.toggle("dark", shouldUseDark);
-  }, []);
-
-  const toggleTheme = () => {
-    const nextTheme = !isDark;
-    setIsDark(nextTheme);
-    document.documentElement.classList.toggle("dark", nextTheme);
-    window.localStorage.setItem("portfolio-theme", nextTheme ? "dark" : "light");
-  };
 
   return (
     <div className="site-shell">
@@ -148,7 +181,7 @@ function Portfolio() {
           <a className="brand" href="#index">
             <b>AA</b>
             <i />
-            <span>AA SYSTEMS / DEV / SPEC</span>
+            <span>AA / BACKEND / SPEC</span>
             <em>[SYS_OK // 200 OK]</em>
           </a>
           <nav>
@@ -174,7 +207,6 @@ function Portfolio() {
             >
               THEME: {isDark ? "DARK" : "LIGHT"}
             </button>
-            <a href="/resume.pdf">RESUME.PDF ↗</a>
             <b>
               <UserRound size={15} />
             </b>
@@ -185,7 +217,7 @@ function Portfolio() {
       <main>
         <div className="meta-ribbon">
           <span>
-            <b>[SPECIFICATION_SHEET // REV_2026.04]</b> <i>■</i> DOC_TYPE: ENGINEER_PORTFOLIO |
+            <b>[SPECIFICATION_SHEET // REV_{build.date}]</b> <i>■</i> DOC_TYPE: ENGINEER_PORTFOLIO |
             SECTION: 01_HERO_TELEMETRY | GRID: 12-COL FIXED SUBSTRATE
           </span>
           <strong>SUBSTRATE: UNBLEACHED PAPER [OK]</strong>
@@ -193,7 +225,7 @@ function Portfolio() {
         <section className="intro" id="index">
           <div className="intro-copy">
             <label>
-              [SPECIFICATION_SHEET // REV_2026.04] <i />
+              [SPECIFICATION_SHEET // REV_{build.date}] <i />
             </label>
             <h1>
               ASHMIT
@@ -201,68 +233,61 @@ function Portfolio() {
               ARYAN
             </h1>
             <div className="orange-rule" />
-            <h2>Backend and systems developer. Runs JHMUN.</h2>
+            <h2>Backend developer. Founder of JHMUN.</h2>
             <p>
-              Specializing in distributed systems, high-throughput network architectures, and
-              technical developer communities. Focus on mechanical sympathy, deterministic
-              execution, and fault-tolerant storage.
+              I build web backends with Python, Java and Node.js, and work on getting them deployed
+              safely. I also run Jharkhand Model United Nations, which brings MUN conferences to
+              small towns and cities.
             </p>
             <div className="currently">
-              <b>CURRENTLY:</b> RESEARCHING LOCAL LOG CONCURRENCY /{" "}
-              <strong>[BENCHMARKING ENGINE: 18.5k req/s]</strong>
+              <b>CURRENTLY:</b> PLANNING JHMUN 3.0 RANCHI / <strong>[APRIL–MAY 2027]</strong>
             </div>
           </div>
           <aside className="telemetry">
             <div className="box-title">
-              <span>01 // TELEMETRY & SPEC_ID</span>
-              <b>STABLE</b>
+              <span>01 // PROFILE</span>
+              <b>CURRENT</b>
             </div>
             <div className="keys">
-              <KeyRow label="LOCATION">New Delhi, IN / UTC+5:30</KeyRow>
-              <KeyRow label="ROLE">Systems & Backend Engineer</KeyRow>
-              <KeyRow label="EDUCATION">B.Tech CSE (Grad. 2025)</KeyRow>
+              <KeyRow label="LOCATION">Noida, IN / UTC+5:30</KeyRow>
+              <KeyRow label="ROLE">Backend Developer</KeyRow>
+              <KeyRow label="EDUCATION">B.Tech CSE (Expected 2028)</KeyRow>
               <KeyRow label="STATUS">
-                <span className="active">Available for Systems Roles [ACTIVE]</span>
+                <span className="active">Open to backend roles</span>
               </KeyRow>
-              <KeyRow label="KEY FOCUS">Go, Rust, Storage, Linux</KeyRow>
-              <KeyRow label="CONTACT">ashmitaryan@gmail.com</KeyRow>
+              <KeyRow label="KEY FOCUS">Python, Java, Node.js, Docker</KeyRow>
+              <KeyRow label="CONTACT">ashmitbhatt19@gmail.com</KeyRow>
             </div>
             <div className="machine">
               <div>
-                <small>PROTOCOL</small>
-                <b>TCP / gRPC / Raft Consensus</b>
+                <small>JHMUN EDITIONS</small>
+                <b>5 since 2024</b>
               </div>
               <div>
-                <small>HOST</small>
-                <b>x86_64-unknown-linux-gnu</b>
+                <small>JHMUN PARTICIPANTS</small>
+                <b>~1,350</b>
               </div>
               <div>
-                <small>UPTIME</small>
-                <b>99.98%</b>
+                <small>SITE BUILD</small>
+                <b>{build.commit}</b>
               </div>
               <div>
-                <small>CRYPT_SIG_VERIFIED</small>
-                <b>PGP: 0x94B2E8A1</b>
+                <small>BUILT ON</small>
+                <b>{build.date}</b>
               </div>
             </div>
           </aside>
         </section>
 
         <section className="work">
-          <SectionTitle
-            id="work"
-            number="02"
-            title="WORK"
-            sub="RECORDED ARCHITECTURES [2021–2026]"
-          />
+          <SectionTitle id="work" number="02" title="WORK" sub="SELECTED PROJECTS [2020–2026]" />
           <div className="record-count">
-            TOTAL_RECORDS: {String(projects.length).padStart(2, "0")} // SRC:{" "}
-            {work.source.toUpperCase()}
+            TOTAL_RECORDS: {String(projects.length).padStart(2, "0")}
           </div>
           <div className="project-head">
             <span>YEAR</span>
-            <span>PROJECT / ARCHITECTURAL SPECIFICATION</span>
-            <span>ENGINEERING STACK</span>
+            <span>PROJECT</span>
+            <span>STACK</span>
             <span>DOMAIN / CLASS</span>
             <span>ACTION</span>
           </div>
@@ -279,19 +304,18 @@ function Portfolio() {
               </div>
               {expanded === i && (
                 <div className="project-detail">
-                  <div className="detail-index">
-                    0{i + 1} //{" "}
-                    {i === 0 ? "DIAGNOSTIC SPECIFICATION & BENCHMARKS" : "ARCHITECTURAL NOTES"}
-                  </div>
+                  <div className="detail-index">0{i + 1} // PROJECT NOTES</div>
                   <p>{p.desc}</p>
                   {p.metric && <div className="metric">{p.metric}</div>}
-                  <a
-                    href={`https://github.com/ashmit-aryan/${p.repo}`}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    VIEW REPOSITORY <span>github.com/ashmit-aryan/{p.repo} →</span>
-                  </a>
+                  {p.repo && (
+                    <a
+                      href={`https://github.com/ashmit-aryan/${p.repo}`}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      VIEW REPOSITORY <span>github.com/ashmit-aryan/{p.repo} →</span>
+                    </a>
+                  )}
                 </div>
               )}
             </article>
@@ -300,7 +324,7 @@ function Portfolio() {
 
         <section>
           <SectionTitle id="log" number="03" title="LOG" sub="COMMIT & TENURE HISTORY" />
-          <div className="feed-label">FEED: CHRONOLOGICAL // HEAD</div>
+          <div className="feed-label">ROLES & EDUCATION</div>
           <div className="history">
             {history.map((item) => (
               <article key={item.ref}>
@@ -323,7 +347,7 @@ function Portfolio() {
             ))}
           </div>
           <div className="feed-label" style={{ marginTop: 32 }}>
-            FEED: GITHUB_API // PUBLIC PUSH EVENTS
+            FEED: GITHUB_API // RECENT PUBLIC COMMITS
           </div>
           <div className="history">
             {gh.commits.length === 0 ? (
@@ -333,7 +357,7 @@ function Portfolio() {
                   <em>[{gh.error ?? "EMPTY FEED"}]</em>
                 </div>
                 <div className="history-body">
-                  <p>Public push activity will appear here.</p>
+                  <p>Recent public commits will appear here.</p>
                 </div>
               </article>
             ) : (
@@ -358,8 +382,7 @@ function Portfolio() {
         </section>
 
         <section>
-          <SectionTitle id="stack" number="04" title="STACK" sub="SYSTEM CAPABILITIES & TOOLING" />
-          <div className="feed-label">ZERO_FRAMEWORK_FLUFF // HARDENED</div>
+          <SectionTitle id="stack" number="04" title="STACK" sub="LANGUAGES & TOOLING" />
           <div className="stack-grid">
             {stack.map((item) => (
               <article key={item.group}>
@@ -384,29 +407,28 @@ function Portfolio() {
                 <br />
                 CREED
               </h2>
-              <div>LOC: NEW DELHI, INDIA</div>
-              <div>PRINCIPLE: MECHANICAL SYMPATHY</div>
-              <div>METHOD: ZERO ORNAMENTATION</div>
+              <div>LOC: NOIDA, INDIA</div>
+              <div>PRINCIPLE: BUILD. BREAK. LEARN. SHIP.</div>
             </aside>
             <div className="about-copy">
               <p>
-                I build backend services and low-level software that prioritize predictability, data
-                integrity, and mechanical sympathy. My work revolves around making complex network
-                protocols and storage engines run reliably under concurrent load, avoiding brittle
-                abstractions in favor of direct, verifiable execution paths.
+                I'm a computer science student who likes building things from scratch and working
+                out how systems behave under the hood. Most of my work is on the backend: APIs,
+                databases, and the tooling that gets a new version live without breaking the old
+                one.
               </p>
               <p>
-                Alongside systems engineering, I run developer communities and organize large-scale
-                academic conferences like JHMUN, handling both leadership operations and
-                mission-critical event infrastructure. I view engineering and operations through the
-                same lens: resilient architecture thrives when you eliminate moving parts and make
-                failover explicit.
+                In 2024 I founded JHMUN. Model United Nations usually stays in big cities, and I
+                wanted students in smaller places to have it too. That is why we keep going back to
+                Bundu, a small town in Jharkhand, as well as Ranchi and Bokaro.
               </p>
               <div className="about-data">
-                <b>READING / ARCHITECTURE</b>
-                <span>Designing Data-Intensive Applications (Kleppmann)</span>
-                <b>RUNNING HARDWARE</b>
-                <span>ThinkPad T480 // Debian 12 Minimal Substrate</span>
+                {editions.map(([year, detail]) => (
+                  <Fragment key={detail}>
+                    <b>{year}</b>
+                    <span>{detail}</span>
+                  </Fragment>
+                ))}
               </div>
             </div>
           </div>
@@ -418,7 +440,7 @@ function Portfolio() {
             <div>
               <span>DISPATCH_LOG // ARCHIVE</span>
               <h3>Dispatches & Writings</h3>
-              <p>Technical logs, architectural notes, and distributed systems writeups.</p>
+              <p>Notes on backend projects, deployment, and running JHMUN.</p>
             </div>
             <Link to="/blog">
               OPEN ARCHIVE <span>↗</span>
@@ -427,14 +449,13 @@ function Portfolio() {
         </section>
         <section>
           <SectionTitle id="contact" number="07" title="TRANSMISSION" sub="DIRECT CHANNELS" />
-          <div className="contact-head">GPG_KEY: AVAILABLE UPON REQUEST</div>
           <div className="contact-grid">
             {[
               [
                 "EMAIL",
-                "ashmitaryan@gmail.com",
+                "ashmitbhatt19@gmail.com",
                 "SEND TRANSMISSION",
-                "mailto:ashmitaryan@gmail.com",
+                "mailto:ashmitbhatt19@gmail.com",
               ],
               [
                 "GITHUB",
@@ -445,13 +466,13 @@ function Portfolio() {
               [
                 "LINKEDIN",
                 "linkedin.com/in/ashmit-aryan",
-                "PROFESSIONAL TENURE",
+                "PROFESSIONAL PROFILE",
                 "https://linkedin.com/in/ashmit-aryan",
               ],
               [
                 "LEETCODE",
                 "leetcode.com/u/ashmitaryan",
-                "ALGORITHMIC VERIFICATION",
+                "PROBLEM SOLVING",
                 "https://leetcode.com/u/ashmitaryan",
               ],
             ].map(([a, b, c, d]) => (
@@ -464,8 +485,10 @@ function Portfolio() {
             ))}
           </div>
           <div className="footer-status">
-            <span>DISPATCH GATEWAY: READY // 0 PACKETS DROPPED</span>
-            <b>STATUS: LISTENING ON PORT 443</b>
+            <span>© 2026 ASHMIT ARYAN</span>
+            <b>
+              BUILD: {build.commit} // {build.date}
+            </b>
           </div>
         </section>
       </main>

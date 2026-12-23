@@ -1,19 +1,106 @@
-export type Project = { year: string; title: string; stack: string; domain: string; desc: string; metric?: string; repo: string };
-export type StackGroup = { group: string; tag: string; title: string; items: string; focus: string };
+export type Project = {
+  year: string;
+  title: string;
+  stack: string;
+  domain: string;
+  desc: string;
+  metric?: string;
+  /** GitHub repo name; leave out for private repos so no dead link is shown. */
+  repo?: string;
+};
+export type StackGroup = {
+  group: string;
+  tag: string;
+  title: string;
+  items: string;
+  focus: string;
+};
 
-// Placeholder payloads — replaced by PORTFOLIO_API_URL responses once linked.
-export const placeholderProjects: Project[] = [
-  { year: "2025", title: "Distributed Raft Key-Value Store", stack: "Go, Raft Consensus, gRPC, Protobuf", domain: "Distributed Systems", desc: "Log-replicated fault-tolerant storage engine with dynamic membership changes, snapshotting, and leader election semantics. Implements strict serializable consistency guarantees across volatile peer clusters.", repo: "raft-kv" },
-  { year: "2024", title: "High-Concurrency Reverse Proxy", stack: "Rust, Tokio Runtime, epoll", domain: "Systems / Network", desc: "Zero-copy async TCP socket forwarding with custom lock-free round-robin balancer and continuous background HTTP/TCP health evaluation. Built to bypass standard user-space memory thrashing under high-cardinality concurrent connections.", metric: "BENCHMARK: Zero memory leaks observed under 50k sustained idle keep-alive streams.", repo: "tokio-proxy" },
-  { year: "2024", title: "JHMUN Operations & Delegate Matrix", stack: "TypeScript, Postgres, Redis, Astro", domain: "Operations / Web", desc: "Operational engine orchestrating committee allocations, delegate identity validation, and roll-call ballots for 800+ participants. Features optimistic locking in PostgreSQL to prevent double-booking of international delegacies.", metric: "METRIC: Handled concurrent registration wave with p95 < 35ms on single standard VPS instance.", repo: "jhmun-ops" },
-  { year: "2023", title: "Linux Kernel Memory Allocator Visualizer", stack: "C, Linux Kernel, eBPF, Python", domain: "Kernel / Systems", desc: "Real-time instrumentation probing the Linux physical buddy allocator via kprobes. Hooked into __alloc_pages and free_pages to map order-N page coalescing, fragmentation thresholds, and slab allocator caches.", repo: "buddy-trace" },
-  { year: "2021", title: "NASA APOD Viewer", stack: "Java, Android SDK, SQLite, Retrofit", domain: "Mobile Client", desc: "Offline-first astronomy explorer consuming NASA Open APIs. Implements strict SQLite write-through local image and metadata caching with lazy network sync.", repo: "nasa-apod" },
+// Set at build time in vite.config.ts.
+export const build = {
+  commit: import.meta.env.VITE_COMMIT || "dev",
+  date: import.meta.env.VITE_BUILD_DATE || "dev",
+};
+
+// Served unless VITE_PORTFOLIO_API_URL is set and reachable.
+export const localProjects: Project[] = [
+  {
+    year: "2026",
+    title: "DeployGuard",
+    stack: "Python, FastAPI, PostgreSQL, Docker/Podman, Nginx, React",
+    domain: "DevOps / Backend",
+    desc: "Blue-green deployment platform. It starts the new version in the idle environment, runs health and smoke tests, then reloads Nginx to switch traffic over. If the error rate passes the threshold, it switches back to the previous version and removes the failed container.",
+    metric: "ROLLBACK: Triggered when more than 5% of monitored requests fail.",
+    repo: "Deploy-Guard",
+  },
+  {
+    year: "2026",
+    title: "Student Management System",
+    stack: "Java, Servlets, JSP, JDBC, MySQL",
+    domain: "Backend / Web",
+    desc: "Java web application for managing student records, built with MVC and the DAO pattern. Includes session login behind an authentication filter, hashed passwords, prepared SQL statements, and a dashboard of students by course.",
+    repo: "Students-Management-System-JAVA",
+  },
+  {
+    year: "2026",
+    title: "WebSocket Chat Application",
+    stack: "Node.js, Express, Socket.IO, MongoDB, React",
+    domain: "Real-Time / Full Stack",
+    desc: "One-to-one chat with live message delivery and online presence. Socket connections are authenticated with JWT, messages are stored in MongoDB, and images are uploaded through Cloudinary.",
+    repo: "WebSocket-Chat-Application",
+  },
+  {
+    year: "2025",
+    title: "JHMUN Conference Website",
+    stack: "React, TypeScript, Tailwind CSS",
+    domain: "Event / Web",
+    desc: "Public website for Jharkhand Model United Nations, covering the conference, its committees and delegate registration.",
+    metric: "JHMUN: 5 editions and about 1,350 participants since 2024.",
+  },
+  {
+    year: "2020",
+    title: "NASA APOD Photo Viewer",
+    stack: "Java, Android SDK, Retrofit, RxJava, Glide",
+    domain: "Mobile Client",
+    desc: "Android app that shows NASA's Astronomy Picture of the Day, with a search for pictures from earlier dates.",
+    repo: "Nasa-Apod-Photo-Viewer",
+  },
 ];
 
-export const placeholderStack: StackGroup[] = [
-  { group: "GROUP 01 // SYSTEMS", tag: "[CORE]", title: "Languages & Runtimes", items: "Go (Golang), Rust, C (POSIX), TypeScript, Python 3, POSIX Shell (Bash/Zsh)", focus: "Goroutine schedulers, memory safety, pointer semantics." },
-  { group: "GROUP 02 // NETWORK", tag: "[WIRE]", title: "Distributed & Transport", items: "Raft Consensus, gRPC, Protobuf v3, WebSockets, TCP/IP, eBPF, NGINX", focus: "Streaming sockets, serialization overhead, RPC contracts." },
-  { group: "GROUP 03 // STORAGE", tag: "[PERSISTENCE]", title: "Databases & Engines", items: "PostgreSQL, Redis (In-Memory), SQLite, RocksDB (LSM), BadgerDB v4", focus: "Write-ahead logging (WAL), B-Trees, transactional durability." },
-  { group: "GROUP 04 // INFRA", tag: "[HOST]", title: "Environment & Tooling", items: "Linux / Arch / Debian, Docker Engine, Kubernetes, Git, GNU Make, GitHub Actions CI", focus: "Reproducible container builds, systemd units, automated tests." },
-  { group: "GROUP 05 // CLIENT & RUNTIME", tag: "[SURFACE]", title: "Islands & Render Layers", items: "Astro (Static Architecture), Tailwind CSS, React (zero-bundle islands only), Node.js Runtime", focus: "Zero-JS default payloads, uncompressed HTML delivery, zero hydration bottlenecks." },
+export const localStack: StackGroup[] = [
+  {
+    group: "GROUP 01 // LANGUAGES",
+    tag: "[CORE]",
+    title: "Languages",
+    items: "Python, Java, JavaScript, TypeScript, SQL",
+    focus: "Backend services and web applications.",
+  },
+  {
+    group: "GROUP 02 // BACKEND",
+    tag: "[SERVER]",
+    title: "Frameworks & APIs",
+    items: "FastAPI, Node.js, Express, Socket.IO, Java Servlets, JSP",
+    focus: "REST APIs, authentication, real-time messaging.",
+  },
+  {
+    group: "GROUP 03 // STORAGE",
+    tag: "[PERSISTENCE]",
+    title: "Databases",
+    items: "PostgreSQL, MySQL, MongoDB",
+    focus: "Schema design and data access layers.",
+  },
+  {
+    group: "GROUP 04 // INFRA",
+    tag: "[HOST]",
+    title: "DevOps & Cloud",
+    items: "Docker, Linux, Nginx, GitHub Actions, AWS (EC2, VPC), Grafana, Prometheus",
+    focus: "Safe deployments, networking, monitoring.",
+  },
+  {
+    group: "GROUP 05 // CLIENT",
+    tag: "[SURFACE]",
+    title: "Frontend",
+    items: "React, Tailwind CSS, Vite",
+    focus: "Interfaces for the services above.",
+  },
 ];
