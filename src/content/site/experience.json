@@ -1,0 +1,74 @@
+[
+  {
+    "date": "JUN 2024 — PRESENT",
+    "ref": "JHMUN",
+    "status": "[LEADERSHIP]",
+    "role": "Founder & Tech Lead",
+    "org": "Jharkhand Model United Nations (JHMUN)",
+    "points": [
+      "Founded JHMUN to bring Model United Nations culture to small towns and cities as well as the big ones.",
+      "Ran 5 editions with about 1,350 participants, online and in Ranchi, Bundu and Bokaro.",
+      "Lead teams across operations, academics, marketing and outreach, and look after the conference website."
+    ]
+  },
+  {
+    "date": "NOV 2026 — DEC 2026",
+    "ref": "EWB-AWS",
+    "status": "[INTERNSHIP]",
+    "role": "AWS Cloud Computing Intern",
+    "org": "EWB Edutech Private Limited",
+    "points": [
+      "Designed a VPC peering architecture for private communication between two VPCs.",
+      "Configured EC2, Elastic IPs, public and private subnets, CIDR blocks, route tables and an Internet Gateway.",
+      "Set security group rules for controlled access and secure SSH, then tested and debugged connectivity with SSH and ping (ICMP)."
+    ]
+  },
+  {
+    "date": "OCT 2026",
+    "ref": "KODBUD-JS",
+    "status": "[INTERNSHIP]",
+    "role": "JavaScript Development Intern",
+    "org": "Kodbud",
+    "points": ["Built an image slider, a live date and time display, and a calculator."]
+  },
+  {
+    "date": "2025 — 2026",
+    "ref": "TECHSTARS",
+    "status": "[LEADERSHIP]",
+    "role": "Secretary",
+    "org": "TechStars Technical Society, KCC ITM",
+    "points": [
+      "Organized Hack India KCC 2025, with 300+ participants and 50+ project submissions.",
+      "Mentored 100+ students in data structures and algorithms, web development and open source."
+    ]
+  },
+  {
+    "date": "EXPECTED 2028",
+    "ref": "KCC-BTECH",
+    "status": "[EDUCATION]",
+    "role": "B.Tech in Computer Science and Engineering",
+    "org": "KCC Institute of Technology and Management",
+    "points": [
+      "Focus areas: operating systems, computer networks, databases, and data structures and algorithms."
+    ]
+  },
+  {
+    "date": "2022 — 2025",
+    "ref": "IIMUN",
+    "status": "[LEADERSHIP]",
+    "role": "Chair / Moderator",
+    "org": "I.I.M.U.N. (India's International Movement to Unite Nations)",
+    "points": [
+      "Chaired a committee of 50 delegates at the IIMUN Championship 2023.",
+      "Trained 100+ new delegates in MUN procedure and diplomacy."
+    ]
+  },
+  {
+    "date": "APR 2020 — MAR 2024",
+    "ref": "FREELANCE",
+    "status": "[FREELANCE]",
+    "role": "Freelancer",
+    "org": "Remote",
+    "points": ["Delivered custom solutions for clients, with repeat business and referrals."]
+  }
+]

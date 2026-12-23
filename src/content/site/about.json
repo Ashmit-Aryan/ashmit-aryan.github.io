@@ -1,0 +1,34 @@
+{
+  "location": "Noida, India",
+  "principle": "Build. Break. Learn. Ship.",
+  "paragraphs": [
+    "I'm a computer science student who likes building things from scratch and working out how systems behave under the hood. Most of my work is on the backend: APIs, databases, and the tooling that gets a new version live without breaking the old one.",
+    "In 2024 I founded JHMUN. Model United Nations usually stays in big cities, and I wanted students in smaller places to have it too. That is why we keep going back to Bundu, a small town in Jharkhand, as well as Ranchi and Bokaro."
+  ],
+  "editions": [
+    {
+      "year": "2024",
+      "detail": "JHMUN 1.0 // Online // ~200 participants"
+    },
+    {
+      "year": "2025",
+      "detail": "JHMUN 2.0 // Ranchi // 500+ participants"
+    },
+    {
+      "year": "2025",
+      "detail": "JHMUN 2.0 // Bundu // 150+ participants"
+    },
+    {
+      "year": "2026",
+      "detail": "JHMUN 3.0 // Bokaro // 300+ participants"
+    },
+    {
+      "year": "2026",
+      "detail": "JHMUN 3.0 // Bundu // ~200 participants"
+    },
+    {
+      "year": "2027",
+      "detail": "JHMUN 3.0 // Ranchi // Planned for April–May"
+    }
+  ]
+}

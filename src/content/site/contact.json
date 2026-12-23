@@ -1,0 +1,23 @@
+{
+  "email": "ashmitbhatt19@gmail.com",
+  "links": [
+    {
+      "label": "GITHUB",
+      "text": "github.com/ashmit-aryan",
+      "note": "SOURCE CODE & COMMITS",
+      "url": "https://github.com/ashmit-aryan"
+    },
+    {
+      "label": "LINKEDIN",
+      "text": "linkedin.com/in/ashmit-aryan",
+      "note": "PROFESSIONAL PROFILE",
+      "url": "https://linkedin.com/in/ashmit-aryan"
+    },
+    {
+      "label": "LEETCODE",
+      "text": "leetcode.com/u/ashmitaryan",
+      "note": "PROBLEM SOLVING",
+      "url": "https://leetcode.com/u/ashmitaryan"
+    }
+  ]
+}

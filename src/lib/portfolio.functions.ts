@@ -30,11 +30,12 @@ export type Commit = { sha: string; repo: string; message: string; date: string;
 
 const GITHUB_USERNAME = import.meta.env.VITE_GITHUB_USERNAME || "ashmit-aryan";
 
+// Saves from /admin/ are excluded by the commit message set in public/admin/config.json.
 // Commit search, not the events API: push events no longer include commit messages.
 export async function getGithubLog(): Promise<{ commits: Commit[]; error: string | null }> {
   try {
     const res = await fetch(
-      `https://api.github.com/search/commits?q=author:${GITHUB_USERNAME}+merge:false&sort=author-date&order=desc&per_page=8`,
+      `https://api.github.com/search/commits?q=author:${GITHUB_USERNAME}+merge:false+NOT+%22via+admin+page%22&sort=author-date&order=desc&per_page=8`,
       { headers: { Accept: "application/vnd.github+json" } },
     );
     if (!res.ok) {

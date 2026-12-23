@@ -1,0 +1,437 @@
+{
+  "backend": {
+    "name": "github",
+    "repo": "Ashmit-Aryan/ashmit-aryan.github.io",
+    "branch": "main",
+    "auth_methods": ["token"],
+    "commit_messages": {
+      "create": "Add {{collection}} \"{{slug}}\" via admin page",
+      "update": "Update {{collection}} \"{{slug}}\" via admin page",
+      "delete": "Delete {{collection}} \"{{slug}}\" via admin page",
+      "uploadMedia": "Upload \"{{path}}\" via admin page",
+      "updateMedia": "Update \"{{path}}\" via admin page",
+      "deleteMedia": "Delete \"{{path}}\" via admin page",
+      "resave": "Re-save content via admin page"
+    }
+  },
+  "site_url": "https://ashmitaryan.is-a.dev",
+  "media_folder": "public/uploads",
+  "public_folder": "/uploads",
+  "media_libraries": {
+    "all": {
+      "slugify_filename": true
+    }
+  },
+  "slug": {
+    "encoding": "ascii",
+    "clean_accents": true
+  },
+  "output": {
+    "yaml": {
+      "quote": "double"
+    }
+  },
+  "editor": {
+    "preview": false
+  },
+  "collections": [
+    {
+      "name": "posts",
+      "label": "Blog posts",
+      "label_singular": "Blog post",
+      "icon": "article",
+      "folder": "src/content/dispatches",
+      "extension": "mdx",
+      "create": true,
+      "slug": "{{fields.id}}-{{slug}}",
+      "summary": "#{{id}} {{title}}",
+      "fields": [
+        {
+          "name": "title",
+          "label": "Title",
+          "hint": "Also sets the web address when you first save the post."
+        },
+        {
+          "name": "id",
+          "label": "Post number",
+          "unique": true,
+          "hint": "Two digits, one higher than your last post, such as 02.",
+          "pattern": ["^\\d{2,3}$", "Use two digits, such as 02"]
+        },
+        {
+          "name": "date",
+          "label": "Date",
+          "widget": "datetime",
+          "type": "date",
+          "format": "YYYY.MM.DD",
+          "default": "{{now}}"
+        },
+        {
+          "name": "time",
+          "label": "Reading time in minutes",
+          "hint": "Two digits, such as 05.",
+          "pattern": ["^\\d{2,3}$", "Use two digits, such as 05"]
+        },
+        {
+          "name": "summary",
+          "label": "Summary",
+          "widget": "text",
+          "hint": "One or two sentences. Shown in the blog list, search results and link previews."
+        },
+        {
+          "name": "tags",
+          "label": "Tags",
+          "widget": "list",
+          "label_singular": "Tag",
+          "hint": "In capitals, such as JHMUN."
+        },
+        {
+          "name": "body",
+          "label": "Post",
+          "widget": "richtext",
+          "buttons": [
+            "bold",
+            "italic",
+            "code",
+            "link",
+            "heading-two",
+            "heading-three",
+            "quote",
+            "bulleted-list",
+            "numbered-list"
+          ]
+        }
+      ]
+    }
+  ],
+  "singletons": [
+    {
+      "name": "profile",
+      "label": "Intro & profile",
+      "icon": "person",
+      "file": "src/content/site/profile.json",
+      "fields": [
+        {
+          "name": "tagline",
+          "label": "Tagline"
+        },
+        {
+          "name": "intro",
+          "label": "Intro",
+          "widget": "text"
+        },
+        {
+          "name": "currently",
+          "label": "Currently",
+          "hint": "What you're working on now, in capitals."
+        },
+        {
+          "name": "currentlyWhen",
+          "label": "Currently: when",
+          "required": false,
+          "hint": "Shown in brackets after it. Leave blank to hide."
+        },
+        {
+          "name": "location",
+          "label": "Location"
+        },
+        {
+          "name": "role",
+          "label": "Role",
+          "hint": "Also used in the browser tab and search result title."
+        },
+        {
+          "name": "education",
+          "label": "Education"
+        },
+        {
+          "name": "status",
+          "label": "Status"
+        },
+        {
+          "name": "focus",
+          "label": "Key focus"
+        },
+        {
+          "name": "jhmunEditions",
+          "label": "JHMUN editions"
+        },
+        {
+          "name": "jhmunParticipants",
+          "label": "JHMUN participants"
+        },
+        {
+          "name": "searchDescription",
+          "label": "Search result description",
+          "widget": "text"
+        },
+        {
+          "name": "shareDescription",
+          "label": "Link preview description",
+          "widget": "text"
+        }
+      ]
+    },
+    {
+      "name": "projects",
+      "label": "Projects",
+      "icon": "code",
+      "file": "src/content/site/projects.json",
+      "fields": [
+        {
+          "name": "projects",
+          "label": "Projects",
+          "label_singular": "Project",
+          "widget": "list",
+          "root": true,
+          "collapsed": true,
+          "add_to_top": true,
+          "summary": "{{year}} · {{title}}",
+          "fields": [
+            {
+              "name": "year",
+              "label": "Year",
+              "pattern": ["^\\d{4}$", "Use a four-digit year"]
+            },
+            {
+              "name": "title",
+              "label": "Title"
+            },
+            {
+              "name": "stack",
+              "label": "Stack"
+            },
+            {
+              "name": "domain",
+              "label": "Domain"
+            },
+            {
+              "name": "desc",
+              "label": "Description",
+              "widget": "text"
+            },
+            {
+              "name": "metric",
+              "label": "Highlight",
+              "required": false,
+              "hint": "One standout fact. Leave blank to hide."
+            },
+            {
+              "name": "repo",
+              "label": "GitHub repo name",
+              "required": false,
+              "hint": "Only the name, such as Deploy-Guard. Leave blank for private repos.",
+              "pattern": ["^[\\w.-]*$", "Only the repo name, not the full link"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "experience",
+      "label": "Experience & education",
+      "icon": "work",
+      "file": "src/content/site/experience.json",
+      "fields": [
+        {
+          "name": "experience",
+          "label": "Experience & education",
+          "label_singular": "Entry",
+          "widget": "list",
+          "root": true,
+          "collapsed": true,
+          "add_to_top": true,
+          "summary": "{{role}} · {{org}}",
+          "fields": [
+            {
+              "name": "date",
+              "label": "Dates",
+              "hint": "Such as JUN 2024 — PRESENT."
+            },
+            {
+              "name": "ref",
+              "label": "Short reference",
+              "hint": "A unique code, such as JHMUN."
+            },
+            {
+              "name": "status",
+              "label": "Type",
+              "widget": "select",
+              "options": [
+                "[INTERNSHIP]",
+                "[LEADERSHIP]",
+                "[EDUCATION]",
+                "[FREELANCE]",
+                "[JOB]",
+                "[VOLUNTEERING]"
+              ]
+            },
+            {
+              "name": "role",
+              "label": "Role"
+            },
+            {
+              "name": "org",
+              "label": "Organization"
+            },
+            {
+              "name": "points",
+              "label": "Points",
+              "label_singular": "Point",
+              "widget": "list",
+              "field": {
+                "name": "point",
+                "label": "Point",
+                "widget": "text"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "stack",
+      "label": "Stack",
+      "icon": "build",
+      "file": "src/content/site/stack.json",
+      "fields": [
+        {
+          "name": "stack",
+          "label": "Stack",
+          "label_singular": "Group",
+          "widget": "list",
+          "root": true,
+          "collapsed": true,
+          "summary": "{{title}}",
+          "fields": [
+            {
+              "name": "group",
+              "label": "Group heading",
+              "hint": "Includes its number, such as GROUP 01 // LANGUAGES. Renumber if you reorder."
+            },
+            {
+              "name": "tag",
+              "label": "Tag",
+              "hint": "Such as [CORE]."
+            },
+            {
+              "name": "title",
+              "label": "Title"
+            },
+            {
+              "name": "items",
+              "label": "Items",
+              "widget": "text"
+            },
+            {
+              "name": "focus",
+              "label": "Focus"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "about",
+      "label": "About & JHMUN editions",
+      "icon": "info",
+      "file": "src/content/site/about.json",
+      "fields": [
+        {
+          "name": "location",
+          "label": "Location"
+        },
+        {
+          "name": "principle",
+          "label": "Principle"
+        },
+        {
+          "name": "paragraphs",
+          "label": "Paragraphs",
+          "label_singular": "Paragraph",
+          "widget": "list",
+          "field": {
+            "name": "paragraph",
+            "label": "Paragraph",
+            "widget": "text"
+          }
+        },
+        {
+          "name": "editions",
+          "label": "JHMUN editions",
+          "label_singular": "Edition",
+          "widget": "list",
+          "collapsed": true,
+          "summary": "{{year}} · {{detail}}",
+          "fields": [
+            {
+              "name": "year",
+              "label": "Year"
+            },
+            {
+              "name": "detail",
+              "label": "Details"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "contact",
+      "label": "Contact links",
+      "icon": "mail",
+      "file": "src/content/site/contact.json",
+      "fields": [
+        {
+          "name": "email",
+          "label": "Email",
+          "type": "email"
+        },
+        {
+          "name": "links",
+          "label": "Links",
+          "label_singular": "Link",
+          "widget": "list",
+          "collapsed": true,
+          "summary": "{{label}}",
+          "fields": [
+            {
+              "name": "label",
+              "label": "Name"
+            },
+            {
+              "name": "text",
+              "label": "Text shown"
+            },
+            {
+              "name": "note",
+              "label": "Note"
+            },
+            {
+              "name": "url",
+              "label": "Link",
+              "pattern": ["^(https?://|mailto:|tel:)", "Start with https://, mailto: or tel:"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "planned-posts",
+      "label": "Planned posts",
+      "icon": "edit_note",
+      "file": "src/content/site/planned-posts.json",
+      "fields": [
+        {
+          "name": "posts",
+          "label": "Planned posts",
+          "label_singular": "Title",
+          "widget": "list",
+          "root": true,
+          "required": false,
+          "hint": "Shown as IN PROGRESS under your published posts. Remove a title once its post is out."
+        }
+      ]
+    }
+  ]
+}

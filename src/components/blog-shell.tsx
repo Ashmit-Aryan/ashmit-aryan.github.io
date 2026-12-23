@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { useTheme } from "@/hooks/use-theme";
 import { build } from "@/lib/portfolio-data";
+import contact from "@/content/site/contact.json";
 
 /** Header, theme and footer shared by the archive and each post. */
 export function BlogShell({
@@ -54,7 +55,7 @@ export function BlogShell({
             <div>
               <b>03 // CONTACT &amp; COPYRIGHT</b>
               <p>
-                <a href="mailto:ashmitbhatt19@gmail.com">ashmitbhatt19@gmail.com</a>
+                <a href={`mailto:${contact.email}`}>{contact.email}</a>
                 <br />© 2026 Ashmit Aryan. All rights reserved.
               </p>
             </div>

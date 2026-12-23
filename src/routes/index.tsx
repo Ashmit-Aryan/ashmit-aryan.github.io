@@ -5,6 +5,12 @@ import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { getGithubLog, getStack, getWork } from "@/lib/portfolio.functions";
 import { useTheme } from "@/hooks/use-theme";
 import { build } from "@/lib/portfolio-data";
+import about from "@/content/site/about.json";
+import contact from "@/content/site/contact.json";
+import history from "@/content/site/experience.json";
+import profile from "@/content/site/profile.json";
+
+const title = `Ashmit Aryan — ${profile.role}`;
 
 const workQuery = queryOptions({ queryKey: ["work"], queryFn: () => getWork() });
 const stackQuery = queryOptions({ queryKey: ["stack"], queryFn: () => getStack() });
@@ -17,18 +23,10 @@ const githubQuery = queryOptions({
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Ashmit Aryan — Backend Developer" },
-      {
-        name: "description",
-        content:
-          "Portfolio of Ashmit Aryan, a backend developer working with Python, Java and Node.js, and founder of JHMUN.",
-      },
-      { property: "og:title", content: "Ashmit Aryan — Backend Developer" },
-      {
-        property: "og:description",
-        content:
-          "Backend and DevOps projects by Ashmit Aryan, founder of Jharkhand Model United Nations (JHMUN).",
-      },
+      { title },
+      { name: "description", content: profile.searchDescription },
+      { property: "og:title", content: title },
+      { property: "og:description", content: profile.shareDescription },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://ashmitaryan.is-a.dev/" },
     ],
@@ -48,90 +46,6 @@ export const Route = createFileRoute("/")({
   ),
   notFoundComponent: () => <div style={{ padding: 32 }}>RECORD NOT FOUND.</div>,
 });
-
-const history = [
-  {
-    date: "JUN 2024 — PRESENT",
-    ref: "JHMUN",
-    status: "[LEADERSHIP]",
-    role: "Founder & Tech Lead",
-    org: "Jharkhand Model United Nations (JHMUN)",
-    points: [
-      "Founded JHMUN to bring Model United Nations culture to small towns and cities as well as the big ones.",
-      "Ran 5 editions with about 1,350 participants, online and in Ranchi, Bundu and Bokaro.",
-      "Lead teams across operations, academics, marketing and outreach, and look after the conference website.",
-    ],
-  },
-  {
-    date: "NOV 2026 — DEC 2026",
-    ref: "EWB-AWS",
-    status: "[INTERNSHIP]",
-    role: "AWS Cloud Computing Intern",
-    org: "EWB Edutech Private Limited",
-    points: [
-      "Designed a VPC peering architecture for private communication between two VPCs.",
-      "Configured EC2, Elastic IPs, public and private subnets, CIDR blocks, route tables and an Internet Gateway.",
-      "Set security group rules for controlled access and secure SSH, then tested and debugged connectivity with SSH and ping (ICMP).",
-    ],
-  },
-  {
-    date: "OCT 2026",
-    ref: "KODBUD-JS",
-    status: "[INTERNSHIP]",
-    role: "JavaScript Development Intern",
-    org: "Kodbud",
-    points: ["Built an image slider, a live date and time display, and a calculator."],
-  },
-  {
-    date: "2025 — 2026",
-    ref: "TECHSTARS",
-    status: "[LEADERSHIP]",
-    role: "Secretary",
-    org: "TechStars Technical Society, KCC ITM",
-    points: [
-      "Organized Hack India KCC 2025, with 300+ participants and 50+ project submissions.",
-      "Mentored 100+ students in data structures and algorithms, web development and open source.",
-    ],
-  },
-  {
-    date: "EXPECTED 2028",
-    ref: "KCC-BTECH",
-    status: "[EDUCATION]",
-    role: "B.Tech in Computer Science and Engineering",
-    org: "KCC Institute of Technology and Management",
-    points: [
-      "Focus areas: operating systems, computer networks, databases, and data structures and algorithms.",
-    ],
-  },
-  {
-    date: "2022 — 2025",
-    ref: "IIMUN",
-    status: "[LEADERSHIP]",
-    role: "Chair / Moderator",
-    org: "I.I.M.U.N. (India's International Movement to Unite Nations)",
-    points: [
-      "Chaired a committee of 50 delegates at the IIMUN Championship 2023.",
-      "Trained 100+ new delegates in MUN procedure and diplomacy.",
-    ],
-  },
-  {
-    date: "APR 2020 — MAR 2024",
-    ref: "FREELANCE",
-    status: "[FREELANCE]",
-    role: "Freelancer",
-    org: "Remote",
-    points: ["Delivered custom solutions for clients, with repeat business and referrals."],
-  },
-];
-
-const editions = [
-  ["2024", "JHMUN 1.0 // Online // ~200 participants"],
-  ["2025", "JHMUN 2.0 // Ranchi // 500+ participants"],
-  ["2025", "JHMUN 2.0 // Bundu // 150+ participants"],
-  ["2026", "JHMUN 3.0 // Bokaro // 300+ participants"],
-  ["2026", "JHMUN 3.0 // Bundu // ~200 participants"],
-  ["2027", "JHMUN 3.0 // Ranchi // Planned for April–May"],
-];
 
 function KeyRow({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -172,6 +86,7 @@ function Portfolio() {
   const { isDark, toggleTheme } = useTheme();
   const { data: projects } = useSuspenseQuery(workQuery);
   const { data: stack } = useSuspenseQuery(stackQuery);
+  const years = projects.map((p) => p.year).sort();
   const { data: gh } = useSuspenseQuery(githubQuery);
 
   return (
@@ -233,14 +148,16 @@ function Portfolio() {
               ARYAN
             </h1>
             <div className="orange-rule" />
-            <h2>Backend developer. Founder of JHMUN.</h2>
-            <p>
-              I build web backends with Python, Java and Node.js, and work on getting them deployed
-              safely. I also run Jharkhand Model United Nations, which brings MUN conferences to
-              small towns and cities.
-            </p>
+            <h2>{profile.tagline}</h2>
+            <p>{profile.intro}</p>
             <div className="currently">
-              <b>CURRENTLY:</b> PLANNING JHMUN 3.0 RANCHI / <strong>[APRIL–MAY 2027]</strong>
+              <b>CURRENTLY:</b> {profile.currently}
+              {profile.currentlyWhen && (
+                <>
+                  {" "}
+                  / <strong>[{profile.currentlyWhen}]</strong>
+                </>
+              )}
             </div>
           </div>
           <aside className="telemetry">
@@ -249,23 +166,23 @@ function Portfolio() {
               <b>CURRENT</b>
             </div>
             <div className="keys">
-              <KeyRow label="LOCATION">Noida, IN / UTC+5:30</KeyRow>
-              <KeyRow label="ROLE">Backend Developer</KeyRow>
-              <KeyRow label="EDUCATION">B.Tech CSE (Expected 2028)</KeyRow>
+              <KeyRow label="LOCATION">{profile.location}</KeyRow>
+              <KeyRow label="ROLE">{profile.role}</KeyRow>
+              <KeyRow label="EDUCATION">{profile.education}</KeyRow>
               <KeyRow label="STATUS">
-                <span className="active">Open to backend roles</span>
+                <span className="active">{profile.status}</span>
               </KeyRow>
-              <KeyRow label="KEY FOCUS">Python, Java, Node.js, Docker</KeyRow>
-              <KeyRow label="CONTACT">ashmitbhatt19@gmail.com</KeyRow>
+              <KeyRow label="KEY FOCUS">{profile.focus}</KeyRow>
+              <KeyRow label="CONTACT">{contact.email}</KeyRow>
             </div>
             <div className="machine">
               <div>
                 <small>JHMUN EDITIONS</small>
-                <b>5 since 2024</b>
+                <b>{profile.jhmunEditions}</b>
               </div>
               <div>
                 <small>JHMUN PARTICIPANTS</small>
-                <b>~1,350</b>
+                <b>{profile.jhmunParticipants}</b>
               </div>
               <div>
                 <small>SITE BUILD</small>
@@ -280,7 +197,12 @@ function Portfolio() {
         </section>
 
         <section className="work">
-          <SectionTitle id="work" number="02" title="WORK" sub="SELECTED PROJECTS [2020–2026]" />
+          <SectionTitle
+            id="work"
+            number="02"
+            title="WORK"
+            sub={`SELECTED PROJECTS [${years[0]}–${years.at(-1)}]`}
+          />
           <div className="record-count">
             TOTAL_RECORDS: {String(projects.length).padStart(2, "0")}
           </div>
@@ -304,7 +226,9 @@ function Portfolio() {
               </div>
               {expanded === i && (
                 <div className="project-detail">
-                  <div className="detail-index">0{i + 1} // PROJECT NOTES</div>
+                  <div className="detail-index">
+                    {String(i + 1).padStart(2, "0")} // PROJECT NOTES
+                  </div>
                   <p>{p.desc}</p>
                   {p.metric && <div className="metric">{p.metric}</div>}
                   {p.repo && (
@@ -407,23 +331,15 @@ function Portfolio() {
                 <br />
                 CREED
               </h2>
-              <div>LOC: NOIDA, INDIA</div>
-              <div>PRINCIPLE: BUILD. BREAK. LEARN. SHIP.</div>
+              <div>LOC: {about.location.toUpperCase()}</div>
+              <div>PRINCIPLE: {about.principle.toUpperCase()}</div>
             </aside>
             <div className="about-copy">
-              <p>
-                I'm a computer science student who likes building things from scratch and working
-                out how systems behave under the hood. Most of my work is on the backend: APIs,
-                databases, and the tooling that gets a new version live without breaking the old
-                one.
-              </p>
-              <p>
-                In 2024 I founded JHMUN. Model United Nations usually stays in big cities, and I
-                wanted students in smaller places to have it too. That is why we keep going back to
-                Bundu, a small town in Jharkhand, as well as Ranchi and Bokaro.
-              </p>
+              {about.paragraphs.map((text) => (
+                <p key={text}>{text}</p>
+              ))}
               <div className="about-data">
-                {editions.map(([year, detail]) => (
+                {about.editions.map(({ year, detail }) => (
                   <Fragment key={detail}>
                     <b>{year}</b>
                     <span>{detail}</span>
@@ -451,35 +367,18 @@ function Portfolio() {
           <SectionTitle id="contact" number="07" title="TRANSMISSION" sub="DIRECT CHANNELS" />
           <div className="contact-grid">
             {[
-              [
-                "EMAIL",
-                "ashmitbhatt19@gmail.com",
-                "SEND TRANSMISSION",
-                "mailto:ashmitbhatt19@gmail.com",
-              ],
-              [
-                "GITHUB",
-                "github.com/ashmit-aryan",
-                "SOURCE CODE & COMMITS",
-                "https://github.com/ashmit-aryan",
-              ],
-              [
-                "LINKEDIN",
-                "linkedin.com/in/ashmit-aryan",
-                "PROFESSIONAL PROFILE",
-                "https://linkedin.com/in/ashmit-aryan",
-              ],
-              [
-                "LEETCODE",
-                "leetcode.com/u/ashmitaryan",
-                "PROBLEM SOLVING",
-                "https://leetcode.com/u/ashmitaryan",
-              ],
-            ].map(([a, b, c, d]) => (
-              <a href={d} key={a}>
-                <small>{a}</small>
-                <b>{b}</b>
-                <span>{c}</span>
+              {
+                label: "EMAIL",
+                text: contact.email,
+                note: "SEND TRANSMISSION",
+                url: `mailto:${contact.email}`,
+              },
+              ...contact.links,
+            ].map((link) => (
+              <a href={link.url} key={link.label}>
+                <small>{link.label}</small>
+                <b>{link.text}</b>
+                <span>{link.note}</span>
                 <ExternalLink size={16} />
               </a>
             ))}

@@ -26,8 +26,4 @@ export const dispatches: Dispatch[] = Object.entries(modules)
   .sort((a, b) => b.date.localeCompare(a.date));
 
 // Listed below the published posts; remove a title once its post is out.
-export const plannedDispatches = [
-  "Building DeployGuard",
-  "Building a WebSocket chat application",
-  "How this portfolio was built",
-];
+export { default as plannedDispatches } from "./site/planned-posts.json";

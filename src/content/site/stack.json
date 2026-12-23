@@ -1,0 +1,37 @@
+[
+  {
+    "group": "GROUP 01 // LANGUAGES",
+    "tag": "[CORE]",
+    "title": "Languages",
+    "items": "Python, Java, JavaScript, TypeScript, SQL",
+    "focus": "Backend services and web applications."
+  },
+  {
+    "group": "GROUP 02 // BACKEND",
+    "tag": "[SERVER]",
+    "title": "Frameworks & APIs",
+    "items": "FastAPI, Node.js, Express, Socket.IO, Java Servlets, JSP",
+    "focus": "REST APIs, authentication, real-time messaging."
+  },
+  {
+    "group": "GROUP 03 // STORAGE",
+    "tag": "[PERSISTENCE]",
+    "title": "Databases",
+    "items": "PostgreSQL, MySQL, MongoDB",
+    "focus": "Schema design and data access layers."
+  },
+  {
+    "group": "GROUP 04 // INFRA",
+    "tag": "[HOST]",
+    "title": "DevOps & Cloud",
+    "items": "Docker, Linux, Nginx, GitHub Actions, AWS (EC2, VPC), Grafana, Prometheus",
+    "focus": "Safe deployments, networking, monitoring."
+  },
+  {
+    "group": "GROUP 05 // CLIENT",
+    "tag": "[SURFACE]",
+    "title": "Frontend",
+    "items": "React, Tailwind CSS, Vite",
+    "focus": "Interfaces for the services above."
+  }
+]
